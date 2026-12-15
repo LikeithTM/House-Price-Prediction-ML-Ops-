@@ -1,0 +1,16 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+coverage.xml
+test-results.xml
+.git/
+.gitignore
+tests/
+Jenkinsfile
+sonar-project.properties
+README.md
+Dockerfile
+.dockerignore
