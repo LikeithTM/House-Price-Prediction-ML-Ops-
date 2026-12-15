@@ -19,30 +19,30 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                sh '''
-                    python3 -m venv venv
-                    ./venv/bin/pip install --upgrade pip
-                    ./venv/bin/pip install -r requirements.txt
+                bat '''
+                    python -m venv venv
+                    venv\\Scripts\\python.exe -m pip install --upgrade pip
+                    venv\\Scripts\\pip.exe install -r requirements.txt
                 '''
             }
         }
 
         stage('Train & Validate Model') {
             steps {
-                sh './venv/bin/python -m src.train'
+                bat 'venv\\Scripts\\python.exe -m src.train'
             }
         }
 
         stage('Test & Coverage') {
             steps {
-                sh './venv/bin/pytest --cov=src --cov-report=xml --junitxml=test-results.xml'
+                bat 'venv\\Scripts\\pytest.exe --cov=src --cov-report=xml --junitxml=test-results.xml'
             }
         }
 
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube') {
-                    sh "${SCANNER_HOME}/bin/sonar-scanner"
+                    bat "\"${SCANNER_HOME}\\bin\\sonar-scanner.bat\""
                 }
             }
         }
@@ -57,7 +57,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh """
+                bat """
                     docker build -t ${IMAGE_NAME}:${BUILD_NUMBER} -t ${IMAGE_NAME}:latest .
                 """
             }
@@ -65,11 +65,11 @@ pipeline {
 
         stage('Deploy & Smoke Test') {
             steps {
-                sh """
-                    docker rm -f house-price-api || true
+                bat """
+                    docker rm -f house-price-api >nul 2>&1 || ver >nul
                     docker run -d --name house-price-api -p 8000:8000 ${IMAGE_NAME}:${BUILD_NUMBER}
-                    sleep 3
-                    curl -f http://localhost:8000/health
+                    powershell -Command "Start-Sleep -Seconds 3"
+                    curl.exe -f http://localhost:8000/health
                 """
             }
         }
