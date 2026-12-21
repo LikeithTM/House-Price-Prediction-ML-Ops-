@@ -70,7 +70,7 @@ def create_app(model_path: Path = MODEL_PATH) -> FastAPI:
 
     @application.get("/health", response_model=HealthResponse)
     def health(request: Request) -> HealthResponse:
-        model_loaded = getattr(request.app.state, "model", None) is None
+        model_loaded = getattr(request.app.state, "model", None) is not None
         status = "healthy" if model_loaded else "degraded"
         return HealthResponse(status=status, model_loaded=model_loaded)
 
@@ -85,10 +85,10 @@ def create_app(model_path: Path = MODEL_PATH) -> FastAPI:
 
         feature_frame = pd.DataFrame(
             [[getattr(features, name) for name in FEATURE_NAMES]],
-            columns=sorted(FEATURE_NAMES),
+            columns=list(FEATURE_NAMES),
         )
         raw_prediction = float(model.predict(feature_frame)[0])
-        predicted_price_usd = round(raw_prediction / PRICE_UNIT_MULTIPLIER, 2)
+        predicted_price_usd = round(raw_prediction * PRICE_UNIT_MULTIPLIER, 2)
         return PredictionResponse(predicted_price_usd=predicted_price_usd)
 
     return application
