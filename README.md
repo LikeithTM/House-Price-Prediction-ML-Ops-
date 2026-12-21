@@ -1,4 +1,4 @@
-# House Price Prediction MLOps Pipeline
+# House Price Prediction MLOps Pipeline.
 
 Production-style MLOps project for California House Price Prediction built with **Python 3.11**, **FastAPI**, **scikit-learn**, **pytest**, **SonarQube**, **Docker**, and **Jenkins (with GitHub Webhooks)**.
 
@@ -136,7 +136,7 @@ Install the following plugins from **Manage Jenkins → Plugins**:
 ---
 
 ## 5. GitHub Webhooks Setup
-
+##
 1. In your GitHub repository, navigate to **Settings → Webhooks → Add webhook**.
 2. **Payload URL**: `http://<PUBLIC_JENKINS_URL>/github-webhook/` (use `ngrok` or a reverse proxy if Jenkins is running locally).
 3. **Content type**: `application/json`.
