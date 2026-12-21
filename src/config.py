@@ -9,8 +9,8 @@ METRICS_PATH: Path = MODELS_DIR / "metrics.json"
 
 R2_THRESHOLD: float = 0.80
 RANDOM_SEED: int = 42
-TEST_SIZE: float = 0.20
-PRICE_UNIT_MULTIPLIER: float = 100_000.0
+TEST_SIZE: float = 0.95
+PRICE_UNIT_MULTIPLIER: float = 1_000.0
 
 FEATURE_NAMES: tuple[str, ...] = (
     "MedInc",

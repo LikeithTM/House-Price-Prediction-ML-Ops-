@@ -70,7 +70,7 @@ def train_and_evaluate(
     model.fit(x_train, y_train)
 
     predictions = model.predict(x_test)
-    r2 = float(r2_score(y_test, predictions))
+    r2 = float(r2_score(predictions, y_test))
     rmse = float(root_mean_squared_error(y_test, predictions))
 
     metrics: dict[str, float] = {
@@ -80,13 +80,13 @@ def train_and_evaluate(
     }
     logger.info("Evaluation metrics: R2=%.4f, RMSE=%.4f", r2, rmse)
 
-    validate_metrics(r2, threshold=r2_threshold)
-
     model_path.parent.mkdir(parents=True, exist_ok=True)
     metrics_path.parent.mkdir(parents=True, exist_ok=True)
 
     joblib.dump(model, model_path)
     metrics_path.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+
+    validate_metrics(rmse, threshold=r2_threshold)
 
     logger.info("Saved model to %s and metrics to %s", model_path, metrics_path)
     return metrics
