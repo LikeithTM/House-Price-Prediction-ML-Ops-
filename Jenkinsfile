@@ -69,7 +69,7 @@ pipeline {
                     docker rm -f house-price-api >nul 2>&1 || ver >nul
                     docker run -d --name house-price-api -p 8000:8000 ${IMAGE_NAME}:${BUILD_NUMBER}
                     powershell -Command "Start-Sleep -Seconds 3"
-                    curl.exe -f http://localhost:8000/health
+                    curl.exe -f --retry 10 --retry-delay 2 --retry-all-errors http://localhost:8000/health
                 """
             }
         }

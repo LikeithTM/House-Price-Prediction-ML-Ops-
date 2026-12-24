@@ -12,6 +12,7 @@ RUN pip install --no-cache-dir --default-timeout=300 --retries 10 -r requirement
 
 COPY --chown=appuser:appuser src/ ./src/
 COPY --chown=appuser:appuser models/ ./models/
+COPY --chown=appuser:appuser static/ ./static/
 
 USER appuser
 
